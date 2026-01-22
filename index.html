@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IP/端口可配置聊天框</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>可指定 IP 与端口的聊天框</h1>
+        <p>填写目标服务器的 IP 与端口，建立 WebSocket 连接后即可聊天。</p>
+      </header>
+
+      <section class="connection">
+        <div class="field">
+          <label for="ip">服务器 IP</label>
+          <input id="ip" type="text" value="127.0.0.1" placeholder="例如 192.168.1.100" />
+        </div>
+        <div class="field">
+          <label for="port">端口</label>
+          <input id="port" type="number" value="8080" placeholder="例如 8080" />
+        </div>
+        <div class="field">
+          <label for="path">路径</label>
+          <input id="path" type="text" value="/" placeholder="例如 /ws" />
+        </div>
+        <button id="connect">连接</button>
+        <button id="disconnect" disabled>断开</button>
+        <div class="status" id="status">未连接</div>
+      </section>
+
+      <section class="chat">
+        <div id="messages" class="messages"></div>
+        <div class="composer">
+          <input id="message" type="text" placeholder="输入消息..." />
+          <button id="send" disabled>发送</button>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          提示：此页面作为 WebSocket 客户端使用，服务器需要支持文本消息。
+        </p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
