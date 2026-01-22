@@ -1,0 +1,10 @@
+{
+  "name": "chatbox-ip-port",
+  "version": "1.0.0",
+  "description": "TCP chat server and client with configurable IP/port",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "client": "node client.js"
+  }
+}
